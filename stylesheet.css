@@ -79,7 +79,8 @@ a:focus {
   border: 1px solid var(--border);
   border-radius: 11px;
   box-shadow: 0 18px 50px rgba(40, 35, 25, .18);
-  overflow: hidden;
+  /* clip, not hidden: hidden would break the sticky research preview */
+  overflow: clip;
 }
 
 .titlebar {
@@ -362,10 +363,6 @@ img {
   border-radius: 8px;
 }
 
-.item.feat {
-  background: var(--feat);
-  border-left: 3px solid var(--orange);
-}
 
 .thumb img,
 .thumb video {
@@ -392,19 +389,6 @@ img {
   margin-bottom: 8px !important;
 }
 
-/* current work: larger media than the archive rows, side by side */
-.item.hero {
-  grid-template-columns: 340px 1fr;
-  gap: 26px;
-  margin: 18px 0 34px;
-  padding: 18px;
-  background: var(--feat);
-  border-left: 3px solid var(--orange);
-}
-
-.item.hero .ptitle {
-  font-size: 17px;
-}
 
 .authors {
   color: var(--ink);
@@ -537,9 +521,6 @@ pre {
     gap: 14px;
   }
 
-  .item.hero {
-    grid-template-columns: 1fr;
-  }
 
   .banner .name {
     font-size: 26px;
@@ -619,4 +600,178 @@ pre {
   border-radius: 3px;
   background: var(--screen);
   font-size: 13px;
+}
+
+/* ---------- research: one-line index + pinned preview ---------- */
+.rfocus {
+  margin: 0 0 18px;
+  font-weight: 700;
+}
+
+.expand-all {
+  float: right;
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.idx-wrap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 36px;
+}
+
+.idx {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.idx .div {
+  margin: 40px 0 6px;
+}
+
+.idx .div:first-child {
+  margin-top: 0;
+}
+
+.gdesc {
+  margin: 0;
+  color: var(--muted);
+}
+
+.row {
+  border-bottom: 1px dashed var(--border);
+}
+
+.idx .div + .row {
+  border-top: 1px dashed var(--border);
+  margin-top: 8px;
+}
+
+.row-head {
+  display: grid;
+  grid-template-columns: 3.4em minmax(0, 1fr) auto 1.2em;
+  gap: 14px;
+  align-items: baseline;
+  width: 100%;
+  padding: 9px 8px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background .12s ease, border-color .12s ease;
+}
+
+.row-year,
+.row-venue,
+.row-plus {
+  color: var(--muted);
+}
+
+.row-title {
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.row-plus {
+  text-align: right;
+}
+
+.row.is-on .row-head,
+.row-head:focus-visible {
+  background: var(--feat);
+  border-left-color: var(--orange);
+}
+
+.row.is-on .row-title {
+  color: var(--orange);
+}
+
+.row.is-open .row-plus {
+  transform: rotate(45deg);
+}
+
+.row-body {
+  padding: 4px 8px 18px calc(3.4em + 25px);
+}
+
+.row-body .ptitle {
+  font-size: 15px;
+}
+
+.row-body .meta p {
+  margin: 0 0 4px;
+}
+
+.blurb {
+  color: var(--ink);
+}
+
+/* media inside a row is for phones only; laptops use the pinned panel */
+.row-media {
+  display: none;
+  margin: 0 0 12px;
+}
+
+.row-media img,
+.row-media video,
+.preview img,
+.preview video {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--screen);
+  box-shadow: 0 6px 18px rgba(40, 35, 25, .16);
+}
+
+.preview {
+  position: sticky;
+  top: 24px;
+  align-self: start;
+}
+
+.preview .pv {
+  display: none;
+  margin: 0;
+}
+
+.preview .pv.is-shown {
+  display: block;
+}
+
+.pv figcaption {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.pv figcaption b {
+  color: var(--orange);
+}
+
+@media (max-width: 767px) {
+  .idx-wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .preview {
+    display: none;
+  }
+
+  .row-media {
+    display: block;
+  }
+
+  .row-body {
+    padding-left: 8px;
+  }
+
+  .row-head {
+    grid-template-columns: 3em minmax(0, 1fr) auto 1em;
+    gap: 10px;
+  }
 }
