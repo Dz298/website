@@ -15,53 +15,56 @@
 
 <body>
   <main class="term">
+    <div class="titlebar">
+      <span class="dots"><i></i><i></i><i></i></span>
+      <span class="title">dingqi@web: ~ — zsh</span>
+    </div>
+
     <div class="screen">
 
-      <!-- ===== header ===== -->
-      <header class="hd">
-        <div class="hd-top">
-          <h1 class="name">Dingqi Zhang</h1>
-          <nav class="hd-links paper" aria-label="links">
-            <a href="file/CV_dingqi_zhang.pdf">cv</a>
-            <a href="https://scholar.google.com/citations?user=rzknuKEAAAAJ&hl=en">scholar</a>
-            <a href="https://www.linkedin.com/in/dingqi-zhang/">linkedin</a>
-          </nav>
-        </div>
-        <p class="hd-line"><span class="muted">"ding-chee"</span> · Staff Research Scientist,
-          <a href="https://multiplylabs.com/">Multiply Labs</a></p>
-        <p class="hd-line">robot learning &amp; control · PhD UC Berkeley (<a href="https://bair.berkeley.edu">BAIR</a>) · BS Cornell</p>
-        <p class="hd-mail">dingqi [at] berkeley [dot] edu</p>
-      </header>
+      <!-- ===== login banner ===== -->
+      <p class="login">Last login: Mon Jun 15 09:24 on ttys001</p>
+      <div class="banner">
+        <h1 class="name">Dingqi Zhang</h1>
+        <p class="pron"><span class="muted">// "ding-chee" 🔊</span></p>
+        <div class="bline"><span class="bk">role</span>Staff Research Scientist · <a
+            href="https://multiplylabs.com/">Multiply Labs</a></div>
+        <div class="bline"><span class="bk">focus</span>robot learning & control</div>
+        <div class="bline"><span class="bk">edu</span>PhD · UC Berkeley (<a href="https://bair.berkeley.edu">BAIR</a>)
+          &nbsp;|&nbsp; BS · Cornell University</div>
+      </div>
 
       <!-- ===== hiring notice ===== -->
-      <details class="hiring">
-        <summary><span class="hmark" aria-hidden="true">▸</span> hiring — research interns (MS/PhD) and full-time
-          research scientists</summary>
-        <div class="hbody">
-          <p>
-            I am looking for MS/PhD students as research interns and fresh PhD graduates as full-time research
-              scientists to work on cutting-edge research projects with me at
-            <a href="https://multiplylabs.com/">Multiply Labs</a>. Please send me an email if you are interested!
-          </p>
-          <p class="htopics"><span class="muted">topics, for example:</span> Humanoid Loco-Manipulation · Dexterous
-            Manipulation · Whole-Body Control &amp; Motion Tracking · Adaptive Control &amp; Sim-to-Real Transfer</p>
-        </div>
-      </details>
+      <aside class="notice" aria-label="Hiring announcement">
+        <div class="ntag"><span class="blink">●</span> broadcast · we're hiring</div>
+        <p>
+          I am looking for <b>MS/PhD students as research interns</b> and <b>fresh PhD graduates as full-time research
+            scientists</b> to work on cutting-edge research projects with me at
+          <a href="https://multiplylabs.com/">Multiply Labs</a>. Please send me an email if you are interested!
+        </p>
+        <p class="ntopics"><span class="muted">topics, for example:</span></p>
+        <ul>
+          <li>Humanoid Loco-Manipulation</li>
+          <li>Dexterous Manipulation</li>
+          <li>Whole-Body Control &amp; Motion Tracking</li>
+          <li>Adaptive Control &amp; Sim-to-Real Transfer</li>
+        </ul>
+      </aside>
 
       <!-- ===== whoami ===== -->
-      <h2 class="cmd first"><span class="ps">$</span> whoami</h2>
+      <h2 class="cmd first"><span class="prompt">dingqi@web<span class="pe">:~$</span></span> whoami</h2>
       <div class="out">
         <div class="headshot">
           <div class="swap">
             <img class="pic front" alt="profile photo of Dingqi Zhang" src="images/me_face.jpg">
             <img class="pic back" alt="Dingqi with her cat 面条" src="images/me_cat_web.jpg">
           </div>
-          <div class="cap">hover me</div>
+          <div class="cap">🔊 Dingqi = <i>ding-chee</i><br><span class="muted">hover me 🐱</span></div>
         </div>
         <p>
           I am a Staff Research Scientist at <a href="https://multiplylabs.com/">Multiply Labs</a>, and my research
-          focuses on bringing adaptive and dynamic motor
-          skills to robots through scalable learning: policies that hold up across changes in embodiment, dynamics,
+          focuses on bringing <b>adaptive and dynamic motor
+          skills to robots through scalable learning</b>: policies that hold up across changes in embodiment, dynamics,
           and physical interaction.
         </p>
         <p>
@@ -76,6 +79,16 @@
           <a href="http://ruina.mae.cornell.edu">Prof. Andy Ruina</a>. I worked on adaptive dexterous manipulation at <a href="https://rai-inst.com">Robotics and AI Institute</a>
           (formally known as Boston Dynamics AI Institute) for Summer 2025 as a research intern.
         </p>
+      </div>
+
+      <!-- ===== contact ===== -->
+      <h2 class="cmd"><span class="ps">$</span> cat contact.txt</h2>
+      <div class="out contact">
+        <p><span class="k">email</span>dingqi [at] berkeley [dot] edu</p>
+        <p><span class="k">cv</span>[<a href="file/CV_dingqi_zhang.pdf">CV.pdf</a>] [last updated in Dec 2026]</p>
+        <p><span class="k">scholar</span>[<a
+            href="https://scholar.google.com/citations?user=rzknuKEAAAAJ&hl=en">Google Scholar</a>]</p>
+        <p><span class="k">linkedin</span>[<a href="https://www.linkedin.com/in/dingqi-zhang/">LinkedIn</a>]</p>
       </div>
 
       <!-- ===== news =====
@@ -586,7 +599,7 @@
       <!-- ===== personal ===== -->
       <h2 class="cmd"><span class="ps">$</span> cat ~/personal.md</h2>
       <div class="out">
-        <p class="kv">
+        <p>
           <span class="muted"># in my spare time</span><br>
           climbing &nbsp;: Red Rock, Nevada<br>
           skiing &nbsp;&nbsp;&nbsp;: Tahoe, California<br>
