@@ -1,734 +1,145 @@
-<!DOCTYPE HTML>
+<!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <script type="text/javascript" src="js/hidebib.js"></script>
-  <title>Dingqi Zhang</title>
-
-  <meta name="author" content="Dingqi Zhang">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
-  <link rel="icon" type="image/x-icon" href="images/DALLE.ico">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Dingqi Zhang">
+<title>Dingqi Zhang</title>
+<link rel="stylesheet" href="stylesheet.css">
+<link rel="icon" type="image/x-icon" href="images/DALLE.ico">
 </head>
-
 <body>
-  <main class="term">
-    <div class="titlebar">
-      <span class="dots"><i></i><i></i><i></i></span>
-      <span class="title">dingqi@web: ~ — zsh</span>
+<div class="desk" id="desk">
+
+  <!-- 1. terminal -->
+  <section class="win w-term" data-drag>
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">dingqi@web: ~ — zsh</span></div>
+    <div class="body">
+      <h1 class="name">Dingqi Zhang</h1>
+      <p class="role">Staff Research Scientist, <a href="https://multiplylabs.com/">Multiply Labs</a></p>
+      <p class="role muted" style="font-size:15px">PhD UC Berkeley (BAIR) · BS Cornell</p>
+      <p class="links mono"><a href="file/CV_dingqi_zhang.pdf">cv</a><a href="https://scholar.google.com/citations?user=rzknuKEAAAAJ&hl=en">scholar</a><a href="https://www.linkedin.com/in/dingqi-zhang/">linkedin</a><span class="muted">dingqi [at] berkeley [dot] edu</span></p>
+      <p class="cmd"><b>$</b>whoami</p>
+      <figure class="head"><div class="swap"><img src="images/me_face.jpg" alt="Dingqi Zhang"><img class="back" src="images/me_cat_web.jpg" alt="Dingqi with her cat 面条"></div><figcaption>hover me 🐱</figcaption></figure>
+      <p class="bio">I bring <em>adaptive and dynamic motor skills to robots through scalable learning</em>: policies that hold up across changes in embodiment, dynamics, and physical interaction.</p>
+      <p class="bio small">PhD at UC Berkeley with <a href="https://scholar.google.com/citations?user=yQxs7qUAAAAJ&hl=en">Prof. Mark W. Mueller</a> (<a href="https://bair.berkeley.edu">BAIR</a>), thesis on cross-embodiment control via learning; worked closely with <a href="https://people.eecs.berkeley.edu/~malik/">Jitendra Malik</a> and <a href="https://antonilo.github.io">Antonio Loquercio</a>. Undergrad at Cornell with <a href="http://ruina.mae.cornell.edu">Andy Ruina</a>; intern at <a href="https://rai-inst.com">RAI Institute</a>, Summer 2025.</p>
+      <details class="pron">
+        <summary># how to pronounce my name?</summary>
+        <div class="pbody">
+          <p class="say">Dingqi = “<b>ding</b>-chee”</p>
+          <p class="zhs">In Chinese, my name is 张定绮 (Zhāng Dìngqǐ):</p>
+          <table class="zht">
+            <tr><td class="ch">张</td><td class="py">Zhāng</td><td>family name</td></tr>
+            <tr><td class="ch">定</td><td class="py">dìng</td><td>a grounded, meditative stillness</td></tr>
+            <tr><td class="ch">绮</td><td class="py">qǐ</td><td>originally fine silk, adding a sense of quiet grace</td></tr>
+          </table>
+        </div>
+      </details>
     </div>
+  </section>
 
-    <div class="screen">
+  <!-- 2. player -->
+  <section class="win w-play" data-drag>
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t" id="ptitle">highlights of current research</span></div>
+    <div class="screen" id="screen"></div>
+    <div class="ctrl" id="ctrl"></div>
+    <div class="cap" id="pcap"></div>
+  </section>
 
-      <!-- ===== login banner ===== -->
-      <p class="login">Last login: Mon Jun 15 09:24 on ttys001</p>
-      <div class="banner">
-        <h1 class="name">Dingqi Zhang</h1>
-        <p class="pron"><span class="muted">// "ding-chee" 🔊</span></p>
-        <div class="bline"><span class="bk">role</span>Staff Research Scientist · <a
-            href="https://multiplylabs.com/">Multiply Labs</a></div>
-        <div class="bline"><span class="bk">focus</span>robot learning & control</div>
-        <div class="bline"><span class="bk">edu</span>PhD · UC Berkeley (<a href="https://bair.berkeley.edu">BAIR</a>)
-          &nbsp;|&nbsp; BS · Cornell University</div>
+  <!-- 3. finder -->
+  <section class="win w-find" data-drag>
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">~/research — adaptive and dynamic motor skills, through scalable learning</span></div>
+    <div class="body">
+      <div class="side">
+        <div id="groups"></div>
+        <aside class="info" id="info"></aside>
       </div>
-
-      <!-- ===== hiring notice ===== -->
-      <aside class="notice" aria-label="Hiring announcement">
-        <div class="ntag"><span class="blink">●</span> broadcast · we're hiring</div>
-        <p>
-          I am looking for <b>MS/PhD students as research interns</b> and <b>fresh PhD graduates as full-time research
-            scientists</b> to work on cutting-edge research projects with me at
-          <a href="https://multiplylabs.com/">Multiply Labs</a>. Please send me an email if you are interested!
-        </p>
-        <p class="ntopics"><span class="muted">topics, for example:</span></p>
-        <ul>
-          <li>Humanoid Loco-Manipulation</li>
-          <li>Dexterous Manipulation</li>
-          <li>Whole-Body Control &amp; Motion Tracking</li>
-          <li>Adaptive Control &amp; Sim-to-Real Transfer</li>
-        </ul>
-      </aside>
-
-      <!-- ===== whoami ===== -->
-      <h2 class="cmd first"><span class="prompt">dingqi@web<span class="pe">:~$</span></span> whoami</h2>
-      <div class="out">
-        <div class="headshot">
-          <div class="swap">
-            <img class="pic front" alt="profile photo of Dingqi Zhang" src="images/me_face.jpg">
-            <img class="pic back" alt="Dingqi with her cat 面条" src="images/me_cat_web.jpg">
-          </div>
-          <div class="cap">🔊 Dingqi = <i>ding-chee</i><br><span class="muted">hover me 🐱</span></div>
-        </div>
-        <p>
-          I am a Staff Research Scientist at <a href="https://multiplylabs.com/">Multiply Labs</a>, and my research
-          focuses on bringing <b>adaptive and dynamic motor
-          skills to robots through scalable learning</b>: policies that hold up across changes in embodiment, dynamics,
-          and physical interaction.
-        </p>
-        <p>
-          I recently completed my PhD at UC Berkeley, where I was advised by
-          <a href="https://scholar.google.com/citations?user=yQxs7qUAAAAJ&hl=en">Prof. Mark W. Mueller</a> at
-          <a href="https://bair.berkeley.edu">BAIR</a> while my thesis is about cross-embodiment control via learning. 
-        </p>
-        <p>
-          I have worked closely with <a href="https://people.eecs.berkeley.edu/~malik/">Prof. Jitendra Malik</a> and
-          <a href="https://antonilo.github.io">Prof. Antonio Loquercio</a> throughout my PhD. I did my undergrad at
-          Cornell University on autonomous navigation and locomotion with
-          <a href="http://ruina.mae.cornell.edu">Prof. Andy Ruina</a>. I worked on adaptive dexterous manipulation at <a href="https://rai-inst.com">Robotics and AI Institute</a>
-          (formally known as Boston Dynamics AI Institute) for Summer 2025 as a research intern.
-        </p>
-      </div>
-
-      <!-- ===== contact ===== -->
-      <h2 class="cmd"><span class="ps">$</span> cat contact.txt</h2>
-      <div class="out contact">
-        <p><span class="k">email</span>dingqi [at] berkeley [dot] edu</p>
-        <p><span class="k">cv</span>[<a href="file/CV_dingqi_zhang.pdf">CV.pdf</a>] [last updated in Dec 2026]</p>
-        <p><span class="k">scholar</span>[<a
-            href="https://scholar.google.com/citations?user=rzknuKEAAAAJ&hl=en">Google Scholar</a>]</p>
-        <p><span class="k">linkedin</span>[<a href="https://www.linkedin.com/in/dingqi-zhang/">LinkedIn</a>]</p>
-      </div>
-
-      <!-- ===== news =====
-      <p class="cmd"><span class="prompt">dingqi@web<span class="pe">:~$</span></span> tail news.log</p>
-      <div class="out">
-        <ul class="news">
-          <li><span class="date">[2026/05]</span> Our paper <a href="https://arxiv.org/abs/2510.03471">A Simulation
-              Evaluation Suite for Robust Adaptive Quadcopter Control</a> is accepted by
-            <i>American Control Conference (ACC)</i>!</li>
-          <li><span class="date">[2025/05]</span> Our paper for <a href="https://arxiv.org/abs/2409.12949">extreme
-              adaptation</a> is accepted by <i>IEEE Transactions on Robotics</i>!</li>
-          <li><span class="date">[2025/01]</span> Our paper <a href="https://arxiv.org/abs/2409.13193">ProxFly</a> is
-            accepted to <a href="https://2025.ieee-icra.org/">ICRA 2025</a>!</li>
-        </ul>
-      </div> -->
-
-      <!-- ===== research ===== -->
-      <h2 class="cmd"><span class="ps">$</span> ls ~/research</h2>
-      <div class="out research">
-        <p class="rfocus"><span class="muted">#</span> adaptive and dynamic motor skills, through scalable learning <a class="expand-all" href="#" id="expand-all">[expand all]</a></p>
-        <div class="idx-wrap">
-          <ol class="idx" id="idx">
-
-            <li class="div"><h3 class="gh"><span class="gdir">01/</span> scaling skills from demonstrations <span class="gwhere">&middot; 2026</span></h3><p class="gdesc">Where skills come from: reference motion from video generation, human hands, and mocap, made physically feasible for the robot.</p></li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2026</span><span class="row-title">BRACE</span><span class="row-venue">arXiv</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><video src="papers/brace.mp4" poster="papers/brace_poster.jpg" loop muted playsinline
-              preload="none" aria-label="BRACE highlight video"></video></figure>
-                <div class="meta">
-            <p class="ptitle"><a href="https://multiplylabs.github.io/brace/" id="brace">BRACE: Adapting Whole-Body
-                References for Force and Terrain Aware Humanoid Motion Tracking</a></p>
-            <p class="authors">Sudarshan Harithas, Chen Yu, Juan Borbon, Shubhankar Mondal, Winston Zha,
-              Srinath Sridhar, <span class="me">Dingqi Zhang</span>, Jiuguang Wang</p>
-            <p class="venue hot">arXiv preprint, 2026</p>
-            <p class="blurb">A whole-body tracker that exerts commanded hand forces, following flat-ground references while pushing, carrying, and standing on slopes.</p>
-            <div class="paper" id="brace-links">
-              <a href="https://multiplylabs.github.io/brace/">project page</a>
-              <a href="https://multiplylabs.github.io/robogym-online/">interactive demo</a>
-              <a href="https://www.youtube.com/watch?v=jASGzq4K5m0">video</a>
-              <a href="https://github.com/multiplylabs/brace">code</a>
-              <a href="javascript:toggleblock('brace_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('brace_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2610.07052">arXiv</a>
-              <p class="abs"><i id="brace_abs">Whole-body tracking has become the interface through which operators
-                  drive humanoid robots, yet the references it consumes are recorded on level ground and carrying
-                  nothing, so the tracker is aware of neither the forces the robot must exchange with objects nor the
-                  terrain it must stand on. Existing controllers address one side of this gap: force-capable policies
-                  command an end-effector force but prescribe no whole-body pose, while terrain-adaptive trackers treat
-                  loads as disturbances to reject rather than wrenches to command. We present BRACE, a whole-body
-                  tracker that exerts and compensates commanded hand forces from diverse poses while following a
-                  flat-ground reference on sloped terrain. Rather than leaving the tracker to absorb the load and the
-                  slope, BRACE folds both into the reference it follows: terrain conformance lifts footholds and root
-                  onto the local surface, and a wrench transformation resolves the hand displacement that produces a
-                  force jointly with the center-of-mass and center-of-pressure shifts it induces, bounded by
-                  teacher-specific arm-effort limits. Separate exertion and compensation teachers are distilled by
-                  DAgger into one flow-matching student that runs on proprioception alone, without a height map or
-                  measured wrench, so a teleoperator (even in remote locations) can supply a flat-ground trajectory and
-                  the robot resolves slope and load onboard. We conduct extensive experiments on the Unitree G1 to
-                  demonstrate the ability of BRACE to exert and compensate force and handle diverse terrain in
-                  simulation and real robot experiments.</i></p>
-              <small><i id="brace_bib">
-                  <pre xml:space="preserve">
-@article{harithas2026brace,
-  title={BRACE: Adapting Whole-Body References for
-     Force and Terrain Aware Humanoid Motion Tracking},
-  author={Harithas, Sudarshan and Yu, Chen and Borbon,
-     Juan and Mondal, Shubhankar and Zha, Winston and
-     Sridhar, Srinath and Zhang, Dingqi and Wang, Jiuguang},
-  journal={arXiv preprint arXiv:2610.07052},
-  year={2026}
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2026</span><span class="row-title">OATH</span><span class="row-venue">arXiv</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><video src="papers/oath.mp4" poster="papers/oath_poster.jpg" loop muted playsinline
-              preload="none" aria-label="OATH hardware video"></video></figure>
-                <div class="meta">
-            <p class="ptitle"><a href="https://multiplylabs.github.io/oath/" id="oath">OATH: Object-Agnostic Tracking
-                for Dexterous Hands, Enabling Rapid Physics-based Retargeting</a></p>
-            <p class="authors">Solvin Sigurdson, Prasanna Sriganesh, Juan Borbon, Joel Burdick,
-              <span class="me">Dingqi Zhang</span>, Jiuguang Wang</p>
-            <p class="venue hot">arXiv preprint, 2026</p>
-            <p class="blurb">A single residual policy that retargets human hand demonstrations into physically feasible grasps on objects it has never seen.</p>
-            <div class="paper" id="oath-links">
-              <a href="https://multiplylabs.github.io/oath/">project page</a>
-              <a href="javascript:toggleblock('oath_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('oath_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2610.14379">arXiv</a>
-              <p class="abs"><i id="oath_abs">Retargeting human demonstrations into dynamically feasible dexterous
-                  hand trajectories requires resolving complex contact physics, yet current methods either omit
-                  physical constraints or rely on computationally expensive sampling-based optimization in simulation.
-                  Reinforcement learning has previously been used to achieve planning and control through contact
-                  dynamics; however, standard policies require object-specific training and fail to generalize across
-                  arbitrary geometries. This work reframes physics-based retargeting as a residual learning problem,
-                  where we demonstrate that zero-shot generalization across objects relies on structured state
-                  representations. Specifically, formulating the observation space to include a localized
-                  contact-error signal guiding each robot link to its target coordinate on the object surface enables
-                  a single, unified residual policy to successfully grasp novel, unseen object geometries. Rolling out
-                  this policy in simulation on a kinematic reference trajectory yields a physics-based retargeter,
-                  OATH. Operating at 0.4 seconds of compute per second of reference, OATH achieves 2.4x
-                  faster-than-real-time performance and a 60-350x reduction in computational cost compared to
-                  sampling-based methods. The system recovers 58% of held-out and 54% of unseen-object DexYCB
-                  trajectories while maintaining a sub-2 cm tracking error.</i></p>
-              <small><i id="oath_bib">
-                  <pre xml:space="preserve">
-@article{sigurdson2026oath,
-  title={OATH: Object-Agnostic Tracking for Dexterous Hands,
-     Enabling Rapid Physics-based Retargeting},
-  author={Sigurdson, Solvin and Sriganesh, Prasanna and
-     Borbon, Juan and Burdick, Joel and Zhang, Dingqi and
-     Wang, Jiuguang},
-  journal={arXiv preprint arXiv:2610.14379},
-  year={2026}
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2026</span><span class="row-title">KinoGen</span><span class="row-venue">arXiv</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><video src="papers/kinogen.mp4" poster="papers/kinogen_poster.jpg" loop muted playsinline
-              preload="none" aria-label="KinoGen hardware video"></video></figure>
-                <div class="meta">
-            <p class="ptitle"><a href="https://kinogen-humanoid.github.io/" id="kinogen">KinoGen: Customizable
-                Humanoid Loco-Manipulation References via Kinematically Grounded Video Generation</a></p>
-            <p class="authors">Qi Wu, Lulu Zhao, Sanghyun Hahn, Rishi Yennu, Emmy Yang,
-              <span class="me">Dingqi Zhang</span>, Tao Pang, Jiuguang Wang, Kuan Fang</p>
-            <p class="venue hot">arXiv preprint, 2026</p>
-            <p class="blurb">Generates humanoid loco-manipulation references with a video model, grounded in the robot's own kinematics, with no human proxy or retargeting.</p>
-            <div class="paper" id="kinogen-links">
-              <a href="https://kinogen-humanoid.github.io/">project page</a>
-              <a href="javascript:toggleblock('kinogen_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('kinogen_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2610.20552">arXiv</a>
-              <p class="abs"><i id="kinogen_abs">We present KinoGen, a framework that synthesizes customizable
-                  humanoid loco-manipulation references through kinematically grounded video generation. KinoGen
-                  conditions a pretrained video generator on calibrated renders of the target robot and object in a
-                  simulated task instance and recovers the reference by fitting the same models to the generated
-                  two-view video, so that the reference lies in the robot configuration space by construction without
-                  a human body proxy or retargeting. Body, hand, and object priors initialize the reconstruction, and
-                  direct optimization against cross-view evidence refines it. Since an edited keyframe is simply
-                  another rendered state, a user can prescribe a goal object pose, regenerate the video around the
-                  edited keyframe, and obtain a reference that satisfies the pose exactly. Across eight
-                  loco-manipulation tasks, KinoGen yields lower penetration and foot skating than video-based
-                  baselines and preserves over 90% of annotated contacts, and its customized references satisfy every
-                  prescribed target with substantially less penetration than direct interpolation. Tracking policies
-                  trained on the synthesized references are deployed on a Unitree G1 humanoid with dexterous
-                  hands.</i></p>
-              <small><i id="kinogen_bib">
-                  <pre xml:space="preserve">
-@article{wu2026kinogen,
-  title={KinoGen: Customizable Humanoid Loco-Manipulation
-     References via Kinematically Grounded Video Generation},
-  author={Wu, Qi and Zhao, Lulu and Hahn, Sanghyun and
-     Yennu, Rishi and Yang, Emmy and Zhang, Dingqi and
-     Pang, Tao and Wang, Jiuguang and Fang, Kuan},
-  journal={arXiv preprint arXiv:2610.20552},
-  year={2026}
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="div"><h3 class="gh"><span class="gdir">02/</span> adapting to physical interaction <span class="gwhere">&middot; 2025&ndash;2026</span></h3><p class="gdesc">Skills that adjust online to objects and disturbances they cannot know in advance.</p></li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2026</span><span class="row-title">BOPI</span><span class="row-venue">arXiv</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><img loading="lazy" src="papers/bopi.gif" alt="Humanoid pushing carts of unknown dynamics"></figure>
-                <div class="meta">
-            <p class="ptitle"><a href="https://arxiv.org/abs/2610.13087" id="bopi">Belief-Overlap Partial Inversion:
-                Object-Centric Flow Replanning for Humanoid Loco-Manipulation</a></p>
-            <p class="authors">Chen Yu, Sudarshan S. Harithas, Juan Borbon, <span class="me">Dingqi Zhang</span>,
-              Jiuguang Wang</p>
-            <p class="venue hot">arXiv preprint, 2026</p>
-            <p class="blurb">A humanoid pushes a cart of unknown mass, estimates its dynamics online, and replans only when the new belief really differs.</p>
-            <div class="paper" id="bopi-links">
-              <a href="javascript:toggleblock('bopi_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('bopi_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2610.13087">arXiv</a>
-              <p class="abs"><i id="bopi_abs">People often learn how an unfamiliar object moves through a small
-                  exploratory push, using its response to guide their next motion. Inspired by this behavior, we study
-                  humanoids pushing carts whose mass and caster stiffness are initially unknown. Our object-centric
-                  framework closes online estimation, flow-based planning, and whole-body control into a loop, creating
-                  a tension: replacing the plan whenever the belief shifts disrupts the maneuver under way, while
-                  keeping it strands the robot on a path its evidence has ruled out. Belief-Overlap Partial Inversion
-                  (BOPI) scales revision to agreement, inverting the flow under the old belief only as far as the
-                  beliefs disagree before reconstructing under the new one. Across 18 simulated goals it lowers pooled
-                  final position and yaw error by roughly 33% and 47% against fixed-depth replanning, and on hardware
-                  it translates and turns a non-holonomic cart.</i></p>
-              <small><i id="bopi_bib">
-                  <pre xml:space="preserve">
-@article{yu2026bopi,
-  title={Belief-Overlap Partial Inversion: Object-Centric
-     Flow Replanning for Humanoid Loco-Manipulation},
-  author={Yu, Chen and Harithas, Sudarshan S and Borbon,
-     Juan and Zhang, Dingqi and Wang, Jiuguang},
-  journal={arXiv preprint arXiv:2610.13087},
-  year={2026}
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2025</span><span class="row-title">ProxFly</span><span class="row-venue">ICRA</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><img loading="lazy" src="papers/proxfly.gif" alt="sym"></figure>
-                <div class="meta">
-            <p class="ptitle">ProxFly: Robust Control for Close Proximity Quadcopter Flight via Residual Reinforcement
-              Learning</p>
-            <p class="authors">Ruiqi Zhang, <span class="me">Dingqi Zhang</span>, Mark W. Mueller</p>
-            <p class="venue">International Conference on Robotics and Automation (ICRA), 2025</p>
-            <p class="blurb">Residual RL on top of a cascaded controller keeps quadcopters stable when flying close to each other, despite downwash.</p>
-            <div class="paper" id="proxfly">
-              <a href="javascript:toggleblock('proxfly_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('proxfly_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2409.13193">arXiv</a>
-              <a href="https://youtu.be/NhPKgzd3l6w?si=tRCYwWsWDxtwjfrc">video</a>
-              <p class="abs"><i id="proxfly_abs">This paper proposes the ProxFly, a residual deep Reinforcement Learning
-                  (RL)-based controller for close proximity quadcopter flight. Specifically, we design a residual module
-                  on top of a cascaded controller (denoted as basic controller) to generate high-level control commands,
-                  which compensate for external disturbances and thrust loss caused by downwash effects from other
-                  quadcopters. First, our method takes only the ego state and controllers' commands as inputs and does
-                  not rely on any communication between quadcopters, thereby reducing the bandwidth requirement. Through
-                  domain randomization, our method relaxes the requirement for accurate system identification and
-                  fine-tuned controller parameters, allowing it to adapt to changing system models. Meanwhile, our
-                  method not only reduces the proportion of unexplainable signals from the black box in control commands
-                  but also enables the RL training to skip the time-consuming exploration from scratch via guidance from
-                  the basic controller. We validate the effectiveness of the residual module in the simulation with
-                  different proximities. Moreover, we conduct the real close proximity flight test to compare ProxFly
-                  with the basic controller and an advanced model-based controller with complex aerodynamic
-                  compensation. Finally, we show that ProxFly can be used for challenging quadcopter in-air docking,
-                  where two quadcopters fly in extreme proximity, and strong airflow significantly disrupts flight.
-                  However, our method can stabilize the quadcopter in this case and accomplish docking.</i></p>
-              <small><i id="proxfly_bib">
-                  <pre xml:space="preserve">
-@misc{zhang2024proxflyrobustcontrolclose,
-  title={ProxFly: Robust Control for Close Proximity
-    Quadcopter Flight via Residual Reinforcement Learning},
-  author={Ruiqi Zhang and Dingqi Zhang and Mark W. Mueller},
-  year={2024},
-  eprint={2409.13193},
-  archivePrefix={arXiv},
-  primaryClass={cs.RO},
-  url={https://arxiv.org/abs/2409.13193},
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="div"><h3 class="gh"><span class="gdir">03/</span> one policy across embodiments <span class="gwhere">&middot; 2023&ndash;2026</span></h3><p class="gdesc">My Ph.D. thread at UC Berkeley: a single controller that adapts to vastly different robots.</p></li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2026</span><span class="row-title">Latent Flow SysID</span><span class="row-venue">arXiv</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><img loading="lazy" src="papers/latent_flow.png" alt="Framework Overview"></figure>
-                <div class="meta">
-            <p class="ptitle"><a href="https://arxiv.org/abs/2608.23887" id="latent-flow">Interpreting Control Latents
-                for System Identification via Conditional Flow Matching</a></p>
-            <p class="authors"><span class="me">Dingqi Zhang</span>, Ruiqi Zhang, Mark W. Mueller</p>
-            <p class="venue">arXiv preprint, 2026</p>
-            <p class="blurb">Turns an adaptive policy's learned latent into an inspectable, rollable physical model via conditional flow matching.</p>
-            <div class="paper" id="latent-flow-links">
-              <a href="javascript:toggleblock('latent-flow_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('latent-flow_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2608.23887">arXiv</a>
-              <p class="abs"><i id="latent-flow_abs">Latent-conditioned adaptive policies can control robots across
-                  changing dynamics, but their learned latents remain internal representations of the policy rather than
-                  physical models that can be inspected, rolled out, or used by other control modules. This limits
-                  closed-loop analysis, diagnosis, and further improvement of a fixed policy. A direct mapping from latent
-                  to physical parameters is also under-specified, because multiple systems can induce similar closed-loop
-                  behavior. We therefore decode each operational latent into a distribution of quadrotor models using
-                  conditional flow matching. The decoded distribution enables two downstream uses without modifying the
-                  policy: online predictive tuning of a high-level controller around the fixed low-level policy, and
-                  robustness analysis under specified disturbances. Under perturbed actuator dynamics, decoded-model
-                  predictive tuning reduces position tracking RMSE by 23% and heading RMSE by 45% relative to fixed
-                  gains. Under Gaussian force disturbances, decoded-model ensembles closely predict the lateral
-                  tracking-error evolution. Together, these results show that control latents can be converted into
-                  physical model ensembles for tuning, robustness analysis, and diagnosis of frozen adaptive
-                  policies.</i></p>
-              <small><i id="latent-flow_bib">
-                  <pre xml:space="preserve">
-@misc{zhang2026interpretingcontrollatents,
-  title={Interpreting Control Latents for System
-     Identification via Conditional Flow Matching},
-  author={Dingqi Zhang and Ruiqi Zhang and Mark W. Mueller},
-  year={2026},
-  eprint={2608.23887},
-  archivePrefix={arXiv},
-  primaryClass={cs.RO},
-  url={https://arxiv.org/abs/2608.23887},
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2026</span><span class="row-title">AdaptiveQuadBench</span><span class="row-venue">ACC</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><img loading="lazy" src="papers/ACC26.png" alt="System Overview"></figure>
-                <div class="meta">
-            <p class="ptitle"><a href="https://arxiv.org/abs/2510.03471" id="sim-eval-suite">A Simulation Evaluation
-                Suite for Robust Adaptive Quadcopter Control</a></p>
-            <p class="authors"><span class="me">Dingqi Zhang</span>, Ran Tao, Sheng Cheng, Naira Hovakimyan,
-              Mark W. Mueller</p>
-            <p class="venue">American Control Conference (ACC), 2026</p>
-            <p class="blurb">A modular RotorPy testbed for comparing adaptive quadcopter controllers under wind, payload shifts, rotor faults, and latency.</p>
-            <div class="paper" id="sim-eval">
-              <a href="https://github.com/Dz298/AdaptiveQuadBench">code</a>
-              <a href="javascript:toggleblock('sim-eval_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('sim-eval_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2510.03471">arXiv</a>
-              <p class="abs"><i id="sim-eval_abs">Robust adaptive control methods are essential for maintaining
-                  quadcopter performance under external disturbances and model uncertainties. However, fragmented
-                  evaluations across tasks, simulators, and implementations hinder systematic comparison of these
-                  methods. This paper introduces an easy-to-deploy, modular simulation testbed for quadcopter control,
-                  built on RotorPy, that enables evaluation under a wide range of disturbances such as wind, payload
-                  shifts, rotor faults, and control latency. The framework includes a library of representative adaptive
-                  and non-adaptive controllers and provides task-relevant metrics to assess tracking accuracy and
-                  robustness. The unified modular environment enables reproducible evaluation across control methods and
-                  eliminates redundant reimplementation of components such as disturbance models, trajectory generators,
-                  and analysis tools. We illustrate the testbed's versatility through examples spanning multiple
-                  disturbance scenarios and trajectory types, including automated stress testing, to demonstrate its
-                  utility for systematic analysis.</i></p>
-              <small><i id="sim-eval_bib">
-                  <pre xml:space="preserve">
-@misc{zhang2025simulationevaluationsuite,
-  title={A Simulation Evaluation Suite for Robust
-     Adaptive Quadcopter Control},
-  author={Dingqi Zhang and Ran Tao and Sheng Cheng
-     and Naira Hovakimyan and Mark W. Mueller},
-  year={2025},
-  eprint={2510.03471},
-  archivePrefix={arXiv},
-  primaryClass={cs.RO},
-  url={https://arxiv.org/abs/2510.03471},
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2025</span><span class="row-title">X-Adapt</span><span class="row-venue">T-RO</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><img loading="lazy" src="papers/TRO_VideoSupp-ezgif.com-cut.gif" alt="sym"></figure>
-                <div class="meta">
-            <p class="ptitle"><a href="https://github.com/muellerlab/xadapt_ctrl" id="TRO-xadap">A Learning-based
-                Quadcopter Controller with Extreme Adaptation</a></p>
-            <p class="authors"><span class="me">Dingqi Zhang</span>, Antonio Loquercio, Jerry Tang, Ting-Hao Wang,
-              Jitendra Malik, Mark W. Mueller</p>
-            <p class="venue hot">IEEE Transactions on Robotics, 2025</p>
-            <p class="blurb">One learned low-level controller flies quadcopters with 3.7&times; mass differences, generalizing 16&times; beyond its training range.</p>
-            <div class="paper" id="xadap">
-              <a href="https://github.com/muellerlab/xadapt_ctrl">code</a>
-              <a href="javascript:toggleblock('xadap_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('xadap_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2409.12949">arXiv</a>
-              <a href="https://youtu.be/kZEU8lxMZug">video</a>
-              <p class="abs"><i id="xadap_abs">This paper introduces a learning-based low-level controller for
-                  quadcopters, which adaptively controls quadcopters with significant variations in mass, size, and
-                  actuator capabilities. Our approach leverages a combination of imitation learning and reinforcement
-                  learning, creating a fast-adapting and general control framework for quadcopters that eliminates the
-                  need for precise model estimation or manual tuning. The controller estimates a latent representation
-                  of the vehicle's system parameters from sensor-action history, enabling it to adapt swiftly to diverse
-                  dynamics. Extensive evaluations in simulation demonstrate the controller's ability to generalize to
-                  unseen quadcopter parameters, with an adaptation range up to 16 times broader than the training set. In
-                  real-world tests, the controller is successfully deployed on quadcopters with mass differences of 3.7
-                  times and propeller constants varying by more than 100 times, while also showing rapid adaptation to
-                  disturbances such as off-center payloads and motor failures. These results highlight the potential of
-                  our controller in extreme adaptation to simplify the design process and enhance the reliability of
-                  autonomous drone operations in unpredictable environments.</i></p>
-              <small><i id="xadap_bib">
-                  <pre xml:space="preserve">
-@misc{zhang2024learningbasedquadcoptercontrollerextreme,
-  title={A Learning-based Quadcopter Controller
-    with Extreme Adaptation},
-  author={Dingqi Zhang and Antonio Loquercio
-    and Jerry Tang and Ting-Hao Wang
-    and Jitendra Malik and Mark W. Mueller},
-  year={2024},
-  eprint={2409.12949},
-  archivePrefix={arXiv},
-  primaryClass={cs.RO},
-  url={https://arxiv.org/abs/2409.12949},
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-
-            <li class="row">
-              <button class="row-head" aria-expanded="false"><span class="row-year">2023</span><span class="row-title">Universal Drone Controller</span><span class="row-venue">ICRA</span><span class="row-plus" aria-hidden="true">+</span></button>
-              <div class="row-body" hidden>
-                <figure class="row-media" data-media><a href="https://dz298.github.io/universal-drone-controller/">
-              <img loading="lazy" src="papers/icra23.gif" alt="sym">
-            </a></figure>
-                <div class="meta">
-            <p class="ptitle"><a href="https://dz298.github.io/universal-drone-controller/"
-                id="universal-drone-controller">Learning a Single Near-hover Position Controller for Vastly Different
-                Quadcopters</a></p>
-            <p class="authors"><span class="me">Dingqi Zhang</span>, Antonio Loquercio, Xiangyu Wu, Ashish Kumar,
-              Jitendra Malik, Mark W. Mueller</p>
-            <p class="venue">International Conference on Robotics and Automation (ICRA), 2023</p>
-            <p class="blurb">The first step: a single near-hover policy deployed zero-shot on quadcopters whose mass differs by 4.5&times;.</p>
-            <div class="paper" id="udc">
-              <a href="https://dz298.github.io/universal-drone-controller/">webpage</a>
-              <a href="https://github.com/Dz298/adap_drone_lowlevelctrl">code</a>
-              <a href="javascript:toggleblock('udc_abs')">abstract</a>
-              <a shape="rect" href="javascript:togglebib('udc_bib')" class="togglebib">bibtex</a>
-              <a href="https://arxiv.org/abs/2209.09232">arXiv</a>
-              <a href="https://youtu.be/U-c-LbTfvoA">video</a>
-              <p class="abs"><i id="udc_abs">This paper proposes an adaptive near-hover position controller for
-                  quadcopters, which can be deployed to quadcopters of very different mass, size and motor constants, and
-                  also shows rapid adaptation to unknown disturbances during runtime. The core algorithmic idea is to
-                  learn a single policy that can adapt online at test time not only to the disturbances applied to the
-                  drone, but also to the robot dynamics and hardware in the same framework. We achieve this by training a
-                  neural network to estimate a latent representation of the robot and environment parameters, which is
-                  used to condition the behaviour of the controller, also represented as a neural network. We train both
-                  networks exclusively in simulation with the goal of flying the quadcopters to goal positions and
-                  avoiding crashes to the ground. We directly deploy the same controller trained in the simulation
-                  without any modifications on two quadcopters in the real world with differences in mass, size, motors,
-                  and propellers with mass differing by 4.5 times. In addition, we show rapid adaptation to sudden and
-                  large disturbances up to one-third of the mass of the quadcopters. We perform an extensive evaluation
-                  in both simulation and the physical world, where we outperform a state-of-the-art learning-based
-                  adaptive controller and a traditional PID controller specifically tuned to each platform
-                  individually.</i></p>
-              <small><i id="udc_bib">
-                  <pre xml:space="preserve">
-@article{zhang2023learning,
-  title={Learning a Single Near-hover Position Controller
-    for Vastly Different Quadcopters},
-  author={Zhang, Dingqi and Loquercio, Antonio and
-  Wu, Xiangyu and Kumar, Ashish and
-  Malik, Jitendra and Mueller, Mark W},
-  journal={arXiv preprint arXiv:2209.09232},
-  year={2022}
-}
-</pre>
-                </i></small>
-            </div>
-                </div>
-              </div>
-            </li>
-          </ol>
-          <aside class="preview" id="preview" aria-hidden="true"></aside>
-        </div>
-      </div>
-
-      <!-- ===== projects ===== -->
-      <h2 class="cmd"><span class="ps">$</span> ls ~/projects</h2>
-      <div class="out">
-        <article class="item">
-          <div class="thumb">
-            <img loading="lazy" src="images/tennie_on_court.gif" alt="sym">
-          </div>
-          <div class="meta">
-            <p class="ptitle">Tennie: An Autonomous Tennis Ball Collector</p>
-            <p class="authors"><span class="me">Dingqi Zhang*</span>, Jerry Tang*</p>
-            <p class="grant">(SP24 Ignite Grant, 3% | FA23 Spark Grant, 9%)</p>
-            <div class="paper" id="tb">
-              <a href="javascript:toggleblock('tb_abs')">abstract</a>
-              <a href="images/tennie_collection.mov">video</a>
-              <p class="abs"><i id="tb_abs">Ball collection has always been a laborious and time-consuming work in
-                  tennis training. We design Tennie to automate this process, so that players and coaches can dedicate
-                  their efforts entirely to skill development. Tennie is a mobile robot that can collect tennis balls
-                  autonomously. It is equipped with a roller to collect balls and a cassie platform to move freely. We
-                  have built a prototype and demonstrated its functionality. We are currently working on adding vision
-                  into the system so that the Tennie can compute optimal paths for maximum collection efficiency based on
-                  vision inputs. Our proposal has been selected for Ignite Grant in Spring 2024 and Spark Grant in Fall
-                  2023 by <a href="https://jacobsinstitute.berkeley.edu/the-jacobs-institute-innovation-catalysts/">the
-                    Jacobs Institute Innovation Catalysts</a>.</i></p>
-            </div>
-          </div>
-        </article>
-      </div>
-
-      <!-- ===== personal ===== -->
-      <h2 class="cmd"><span class="ps">$</span> cat ~/personal.md</h2>
-      <div class="out">
-        <p>
-          <span class="muted"># in my spare time</span><br>
-          climbing &nbsp;: Red Rock, Nevada<br>
-          skiing &nbsp;&nbsp;&nbsp;: Tahoe, California<br>
-          tennis &nbsp;&nbsp;&nbsp;: Berkeley, California
-        </p>
-        <div class="gallery">
-          <img loading="lazy" src="images/IMG_7569.jpeg" alt="climbing">
-          <img loading="lazy" src="images/ski.jpg" alt="skiing">
-          <img loading="lazy" src="images/tennis.JPG" alt="tennis">
-        </div>
-        <p>
-          I'm also raising a <a href="javascript:toggleblock('image_cat')">cat</a> named 面条 ("myan-tyow"), adopted from
-          <a href="https://berkeleyhumane.org">Berkeley Humane</a>.
-        </p>
-        <p id="image_cat" style="display:none">
-          <img loading="lazy" src="images/cat.jpg" alt="Cat">
-        </p>
-      </div>
-
-      <!-- ===== live prompt ===== -->
-      <p class="cmd"><span class="prompt">dingqi@web<span class="pe">:~$</span></span> <span class="cursor"></span></p>
-
-      <!-- ===== footer ===== -->
-      <div class="foot">
-        <span class="muted"># last updated 2026/12/08</span>
-        <script type="text/javascript" id="clustrmaps"
-          src="//clustrmaps.com/map_v2.js?d=3rIdq8qHPdDE2mzukm_y0KL2VET8ofYPu5BI82s6cYk"></script>
-      </div>
-
     </div>
-  </main>
-</body>
+  </section>
 
-<script xml:space="preserve" language="JavaScript">
-  hideblock('kinogen_abs');
-  hideblock('oath_abs');
-  hideblock('bopi_abs');
-  hideblock('brace_abs');
-  hideblock('udc_abs');
-  hideblock('tb_abs');
-  hideblock('xadap_abs');
-  hideblock('proxfly_abs');
-  hideblock('sim-eval_abs');
-  hideblock('latent-flow_abs');
-</script>
+  <!-- 4. sticky -->
+  <aside class="sticky" data-drag aria-label="Hiring">
+    <h2>We're hiring!</h2>
+    <p>MS/PhD <b>research interns</b> and fresh-PhD <b>full-time research scientists</b> at Multiply Labs.</p>
+    <ul><li>Humanoid loco-manipulation</li><li>Dexterous manipulation</li><li>Whole-body control &amp; motion tracking</li><li>Adaptive control &amp; sim-to-real</li></ul>
+    <p>Email me!</p>
+  </aside>
 
-<script xml:space="preserve" language="JavaScript">
-  hideallbibs();
-</script>
+  <!-- 5. photos -->
+  <section class="win w-photo" data-drag>
+    <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="t">Photos — personal</span></div>
+    <div class="body">
+      <div class="ph">
+        <figure><img src="images/IMG_7569.jpeg" alt="climbing at Red Rock"><figcaption><b>climbing</b><span>Red Rock, Nevada</span></figcaption></figure>
+        <figure><img src="images/ski.jpg" alt="skiing at Tahoe"><figcaption><b>skiing</b><span>Tahoe, California</span></figcaption></figure>
+        <figure><img src="images/tennis.JPG" alt="tennis in Berkeley"><figcaption><b>tennis</b><span>Berkeley, California</span></figcaption></figure>
+      </div>
+      <p class="catline">I'm also raising <span class="cathover" tabindex="0">a cat named <b>面条</b> <span class="say">(“meeteow”)</span><img loading="lazy" src="images/cat.jpg" alt="my cat 面条"></span>, adopted from <a href="https://berkeleyhumane.org">Berkeley Humane</a>.</p>
+    </div>
+  </section>
+  <footer class="foot"># last updated 2026/12/08
+    <script type="text/javascript" id="clustrmaps" src="//clustrmaps.com/map_v2.js?d=3rIdq8qHPdDE2mzukm_y0KL2VET8ofYPu5BI82s6cYk"></script>
+  </footer>
+</div>
 
 <script>
-  // Safari can paint a blank frame instead of the poster, so also show the
-  // poster as a background behind every video.
-  document.querySelectorAll('video[poster]').forEach(function (v) {
-    v.style.background = 'url("' + v.getAttribute('poster') + '") center / cover no-repeat';
+var P=[
+ {g:0,t:'BRACE',v:'arXiv 2026',m:'papers/brace.mp4',p:'papers/brace_poster.jpg',title:'BRACE: Adapting Whole-Body References for Force and Terrain Aware Humanoid Motion Tracking',au:'Sudarshan Harithas, Chen Yu, Juan Borbon, Shubhankar Mondal, Winston Zha, Srinath Sridhar, *Dingqi Zhang*, Jiuguang Wang',bl:'A whole-body tracker that exerts commanded hand forces, following flat-ground references while pushing, carrying, and standing on slopes.',l:[['project page','https://multiplylabs.github.io/brace/'],['demo','https://multiplylabs.github.io/robogym-online/'],['video','https://www.youtube.com/watch?v=jASGzq4K5m0'],['code','https://github.com/multiplylabs/brace'],['arXiv','https://arxiv.org/abs/2610.07052']]},
+ {g:0,t:'OATH',v:'arXiv 2026',m:'papers/oath.mp4',p:'papers/oath_poster.jpg',title:'OATH: Object-Agnostic Tracking for Dexterous Hands, Enabling Rapid Physics-based Retargeting',au:'Solvin Sigurdson, Prasanna Sriganesh, Juan Borbon, Joel Burdick, *Dingqi Zhang*, Jiuguang Wang',bl:'A single residual policy that retargets human hand demonstrations into physically feasible grasps on objects it has never seen.',l:[['project page','https://multiplylabs.github.io/oath/'],['arXiv','https://arxiv.org/abs/2610.14379']]},
+ {g:0,t:'KinoGen',v:'arXiv 2026',m:'papers/kinogen.mp4',p:'papers/kinogen_poster.jpg',title:'KinoGen: Customizable Humanoid Loco-Manipulation References via Kinematically Grounded Video Generation',au:'Qi Wu, Lulu Zhao, Sanghyun Hahn, Rishi Yennu, Emmy Yang, *Dingqi Zhang*, Tao Pang, Jiuguang Wang, Kuan Fang',bl:"Generates humanoid loco-manipulation references with a video model, grounded in the robot's own kinematics, with no human proxy or retargeting.",l:[['project page','https://kinogen-humanoid.github.io/'],['arXiv','https://arxiv.org/abs/2610.20552']]},
+ {g:1,t:'BOPI',v:'arXiv 2026',p:'papers/bopi.gif',title:'Belief-Overlap Partial Inversion: Object-Centric Flow Replanning for Humanoid Loco-Manipulation',au:'Chen Yu, Sudarshan S. Harithas, Juan Borbon, *Dingqi Zhang*, Jiuguang Wang',bl:'A humanoid pushes a cart of unknown mass, estimates its dynamics online, and replans only when the new belief really differs.',l:[['arXiv','https://arxiv.org/abs/2610.13087']]},
+ {g:1,t:'ProxFly',v:'ICRA 2025',p:'papers/proxfly.gif',title:'ProxFly: Robust Control for Close Proximity Quadcopter Flight via Residual Reinforcement Learning',au:'Ruiqi Zhang, *Dingqi Zhang*, Mark W. Mueller',bl:'Residual RL on top of a cascaded controller keeps quadcopters stable when flying close to each other, despite downwash.',l:[['arXiv','https://arxiv.org/abs/2409.13193'],['video','https://youtu.be/NhPKgzd3l6w']]},
+ {g:2,t:'Latent Flow SysID',v:'arXiv 2026',p:'papers/latent_flow.png',title:'Interpreting Control Latents for System Identification via Conditional Flow Matching',au:'*Dingqi Zhang*, Ruiqi Zhang, Mark W. Mueller',bl:"Turns an adaptive policy's learned latent into an inspectable, rollable physical model via conditional flow matching.",l:[['arXiv','https://arxiv.org/abs/2608.23887']]},
+ {g:2,t:'AdaptiveQuadBench',v:'ACC 2026',p:'papers/ACC26.png',title:'A Simulation Evaluation Suite for Robust Adaptive Quadcopter Control',au:'*Dingqi Zhang*, Ran Tao, Sheng Cheng, Naira Hovakimyan, Mark W. Mueller',bl:'A modular RotorPy testbed for comparing adaptive quadcopter controllers under wind, payload shifts, rotor faults, and latency.',l:[['code','https://github.com/Dz298/AdaptiveQuadBench'],['arXiv','https://arxiv.org/abs/2510.03471']]},
+ {g:2,t:'X-Adapt',v:'T-RO 2025',p:'papers/TRO_VideoSupp-ezgif.com-cut.gif',title:'A Learning-based Quadcopter Controller with Extreme Adaptation',au:'*Dingqi Zhang*, Antonio Loquercio, Jerry Tang, Ting-Hao Wang, Jitendra Malik, Mark W. Mueller',bl:'One learned low-level controller flies quadcopters with 3.7× mass differences, generalizing 16× beyond its training range.',l:[['code','https://github.com/muellerlab/xadapt_ctrl'],['arXiv','https://arxiv.org/abs/2409.12949'],['video','https://youtu.be/kZEU8lxMZug']]},
+ {g:2,t:'Universal Drone Controller',v:'ICRA 2023',p:'papers/icra23.gif',title:'Learning a Single Near-hover Position Controller for Vastly Different Quadcopters',au:'*Dingqi Zhang*, Antonio Loquercio, Xiangyu Wu, Ashish Kumar, Jitendra Malik, Mark W. Mueller',bl:'The first step: a single near-hover policy deployed zero-shot on quadcopters whose mass differs by 4.5×.',l:[['webpage','https://dz298.github.io/universal-drone-controller/'],['code','https://github.com/Dz298/adap_drone_lowlevelctrl'],['arXiv','https://arxiv.org/abs/2209.09232'],['video','https://youtu.be/U-c-LbTfvoA']]},
+ {g:3,t:'Tennie',v:'side project 2023–24',p:'images/tennie_on_court.gif',title:'Tennie: An Autonomous Tennis Ball Collector',au:'*Dingqi Zhang*&#42;, Jerry Tang&#42;',bl:'A mobile robot that collects tennis balls autonomously. Funded by the Jacobs Institute Spark (FA23, 9%) and Ignite (SP24, 3%) grants.',l:[['video','images/tennie_collection.mov']]}
+];
+var G=['<span>01/</span> scaling skills from demonstrations · 2026','<span>02/</span> adapting to physical interaction · 2025–26','<span>03/</span> one policy across embodiments · 2023–26 (PhD)','<span>04/</span> side projects · 2023–24'];
+
+// finder
+var groups=document.getElementById('groups'),info=document.getElementById('info'),tiles=[];
+G.forEach(function(gt,gi){
+  groups.insertAdjacentHTML('beforeend','<div class="grp">'+gt+'</div>');
+  var box=document.createElement('div');box.className='tiles';groups.appendChild(box);
+  P.forEach(function(p,i){ if(p.g!==gi)return;
+    var b=document.createElement('button');b.className='tile';
+    b.innerHTML='<img class="th" loading="lazy" src="'+p.p+'" alt=""><span class="nm">'+p.t+'</span><span class="vn">'+p.v+'</span>';
+    b.onclick=function(){select(i);if(!window.matchMedia('(min-width:768px)').matches)info.scrollIntoView({behavior:'smooth',block:'start'});};box.appendChild(b);tiles[i]=b;});
+});
+function select(i){
+  tiles.forEach(function(t){t&&t.classList.remove('sel')});tiles[i].classList.add('sel');
+  var p=P[i];
+  info.innerHTML='<h3>'+p.title+'</h3><p class="au">'+p.au.replace('*Dingqi Zhang*','<b>Dingqi Zhang</b>')+'</p><p class="vn">'+p.v+'</p><p style="margin:0">'+p.bl+'</p><p class="pl">'+p.l.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join('')+'</p>';
+  if(i<4)play(i);
+}
+
+// player (current work only)
+var screen=document.getElementById('screen'),ctrl=document.getElementById('ctrl'),btns=[];
+[0,1,2,3].forEach(function(i){var b=document.createElement('button');b.textContent=P[i].t;b.onclick=function(){select(i)};ctrl.appendChild(b);btns[i]=b;});
+function play(i){
+  var p=P[i];
+  screen.innerHTML=p.m?'<video src="'+p.m+'" poster="'+p.p+'" autoplay loop muted playsinline></video>':'<img class="clip" src="'+p.p+'" alt="">';
+  var v=screen.querySelector('video');if(v){v.style.background='url("'+p.p+'") center/cover';var r=v.play();r&&r.catch&&r.catch(function(){});}
+  document.getElementById('pcap').innerHTML='<b>'+p.t+'</b>'+p.bl;
+  btns.forEach(function(b,j){b.classList.toggle('on',j===i)});
+}
+select(0);
+
+// drag + focus (desktop only)
+var z=10,wide=window.matchMedia('(min-width:768px)');
+document.querySelectorAll('[data-drag]').forEach(function(w){
+  var dx=0,dy=0,rot=w.classList.contains('sticky')?' rotate(2.2deg)':'';
+  w.addEventListener('pointerdown',function(){w.style.zIndex=++z;document.querySelectorAll('.win').forEach(function(x){x.classList.remove('focus')});w.classList.add('focus');});
+  var handle=w.classList.contains('sticky')?w:w.querySelector('.bar');
+  handle.addEventListener('pointerdown',function(e){
+    if(!wide.matches||e.target.closest('a,button'))return;
+    var sx=e.clientX-dx,sy=e.clientY-dy;handle.setPointerCapture(e.pointerId);
+    function mv(ev){dx=ev.clientX-sx;dy=ev.clientY-sy;w.style.transform='translate('+dx+'px,'+dy+'px)'+rot;}
+    function up(){handle.removeEventListener('pointermove',mv);handle.removeEventListener('pointerup',up);}
+    handle.addEventListener('pointermove',mv);handle.addEventListener('pointerup',up);
   });
-
-  // Research index: one line per paper that opens in place. On laptops a
-  // pinned panel on the right shows the hovered paper's clip and summary;
-  // on phones the clip sits inside the opened row instead.
-  (function () {
-    var idx = document.getElementById('idx');
-    var pane = document.getElementById('preview');
-    if (!idx || !pane) return;
-    var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var phone = window.matchMedia('(max-width: 767px)');
-    var rows = Array.prototype.slice.call(idx.querySelectorAll('.row'));
-
-    function play(fig) {
-      fig.querySelectorAll('video').forEach(function (v) {
-        var p = v.play();
-        if (p && p.catch) p.catch(function () {});
-      });
-    }
-    function pause(fig) {
-      fig.querySelectorAll('video').forEach(function (v) { v.pause(); });
-    }
-
-    // a copy of each row's media, plus its title and blurb, in the panel
-    var figs = rows.map(function (r) {
-      var f = document.createElement('figure');
-      f.className = 'pv';
-      f.innerHTML = r.querySelector('[data-media]').innerHTML;
-      var name = r.querySelector('.row-title').textContent;
-      var blurb = r.querySelector('.blurb');
-      f.insertAdjacentHTML('beforeend', '<figcaption><b>' + name + '</b> ' +
-        (blurb ? blurb.innerHTML : '') + '</figcaption>');
-      pane.appendChild(f);
-      return f;
-    });
-
-    var cur = -1;
-    function show(i) {
-      if (i === cur) return;
-      if (cur >= 0) { pause(figs[cur]); figs[cur].classList.remove('is-shown'); rows[cur].classList.remove('is-on'); }
-      cur = i;
-      figs[i].classList.add('is-shown');
-      rows[i].classList.add('is-on');
-      if (!phone.matches) play(figs[i]);
-    }
-
-    function setOpen(r, open) {
-      r.classList.toggle('is-open', open);
-      r.querySelector('.row-head').setAttribute('aria-expanded', String(open));
-      r.querySelector('.row-body').hidden = !open;
-      var m = r.querySelector('[data-media]');
-      if (open && phone.matches) play(m); else pause(m);
-    }
-
-    rows.forEach(function (r, i) {
-      var head = r.querySelector('.row-head');
-      if (fine) r.addEventListener('mouseenter', function () { show(i); });
-      head.addEventListener('click', function () {
-        setOpen(r, !r.classList.contains('is-open'));
-        show(i);
-      });
-    });
-
-    var all = document.getElementById('expand-all');
-    all.addEventListener('click', function (e) {
-      e.preventDefault();
-      var open = all.textContent.indexOf('expand') >= 0;
-      rows.forEach(function (r) { setOpen(r, open); });
-      all.textContent = open ? '[collapse all]' : '[expand all]';
-    });
-
-    show(0);
-    window.addEventListener('pageshow', function () { if (cur >= 0 && !phone.matches) play(figs[cur]); });
-  })();
+});
 </script>
-
+</body>
 </html>

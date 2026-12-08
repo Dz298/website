@@ -44,3 +44,9 @@ These are the owner's case-by-case decisions. The general principles behind them
   - monospace for labels
   - handwriting on the sticky note only
 - **Audit:** `python3 .claude/skills/personal-web-design/scripts/audit_type.py _mockups/b.html --scale 12,13,15,16,17,22,30,36`
+
+## Built into index.html (2026-12-08)
+- **Bio:** the short version (lead sentence + one smaller paragraph).
+- **Paper details panel:** no abstract or bibtex toggles; title, authors, venue, blurb and links only.
+- **Tennie side project:** the old `~/projects` section is now a `04/ side projects` group in the Finder.
+- **On phones**, tapping a tile scrolls to its details.
