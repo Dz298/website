@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Dingqi Zhang">
 <title>Dingqi Zhang</title>
-<link rel="stylesheet" href="stylesheet.css?v=2026-12-09c">
+<link rel="stylesheet" href="stylesheet.css?v=2026-12-09d">
 <link rel="icon" type="image/x-icon" href="images/DALLE.ico">
 </head>
 <body>
@@ -18,7 +18,7 @@
       <h1 class="name">Dingqi Zhang</h1>
       <p class="role">Staff Research Scientist, <a href="https://multiplylabs.com/">Multiply Labs</a></p>
       <p class="role muted" style="font-size:15px">PhD UC Berkeley (BAIR) · BS Cornell</p>
-      <p class="links mono"><a href="file/CV_dingqi_zhang.pdf">cv</a><a href="https://scholar.google.com/citations?user=rzknuKEAAAAJ&hl=en">scholar</a><a href="https://www.linkedin.com/in/dingqi-zhang/">linkedin</a><a href="https://x.com/realdingqi">x</a><a class="mail" data-u="dingqi" data-d="multiplylabs.com">dingqi [at] multiplylabs [dot] com</a></p>
+      <p class="links mono"><a href="file/CV_dingqi_zhang.pdf">cv</a><a href="https://scholar.google.com/citations?user=rzknuKEAAAAJ&hl=en">scholar</a><a href="https://www.linkedin.com/in/dingqi-zhang/">linkedin</a><a href="https://x.com/realdingqi">x</a><a class="mail" data-u="dingqi" data-d="multiplylabs.com" data-label="email">email</a></p>
       <p class="cmd"><b>$</b>whoami</p>
       <figure class="head"><div class="swap"><img src="images/me_face.jpg" alt="Dingqi Zhang"><img class="back" src="images/me_cat_web.jpg" alt="Dingqi with her cat 面条"></div><figcaption>hover me 🐱</figcaption></figure>
       <p class="bio">I aim to bring <em>adaptive and dynamic motor skills to robots through scalable learning</em>: policies that hold up across changes in embodiment, dynamics, and physical interaction.</p>
@@ -85,7 +85,7 @@
 </div>
 
 <script>
-document.querySelectorAll('a.mail').forEach(function(a){var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e;a.textContent=e;});
+document.querySelectorAll('a.mail').forEach(function(a){var e=a.dataset.u+'@'+a.dataset.d;a.href='mailto:'+e;a.textContent=a.dataset.label||e;});
 var P=[
  {g:0,t:'BRACE',v:'arXiv 2026',m:'papers/brace.mp4',p:'papers/brace_poster.jpg',title:'BRACE: Adapting Whole-Body References for Force and Terrain Aware Humanoid Motion Tracking',au:'Sudarshan Harithas, Chen Yu, Juan Borbon, Shubhankar Mondal, Winston Zha, Srinath Sridhar, *Dingqi Zhang*, Jiuguang Wang',bl:'A whole-body tracker that exerts commanded hand forces, following flat-ground references while pushing, carrying, and standing on slopes.',l:[['project page','https://multiplylabs.github.io/brace/'],['demo','https://multiplylabs.github.io/robogym-online/'],['video','https://www.youtube.com/watch?v=jASGzq4K5m0'],['code','https://github.com/multiplylabs/brace'],['arXiv','https://arxiv.org/abs/2610.07052']]},
  {g:0,t:'OATH',v:'arXiv 2026',m:'papers/oath.mp4',p:'papers/oath_poster.jpg',title:'OATH: Object-Agnostic Tracking for Dexterous Hands, Enabling Rapid Physics-based Retargeting',au:'Solvin Sigurdson, Prasanna Sriganesh, Juan Borbon, Joel Burdick, *Dingqi Zhang*, Jiuguang Wang',bl:'A single residual policy that retargets human hand demonstrations into physically feasible grasps on objects it has never seen.',l:[['project page','https://multiplylabs.github.io/oath/'],['arXiv','https://arxiv.org/abs/2610.14379']]},

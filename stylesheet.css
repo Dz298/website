@@ -46,7 +46,6 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .links{margin:12px 0 4px}
 .links a::before{content:"[";color:var(--muted)}.links a::after{content:"]";color:var(--muted)}
 .links a{margin-right:8px}
-.links a.mail::before,.links a.mail::after{content:none}
 .sticky a.mail{word-break:break-all}
 .cmd{font-family:var(--mono);font-size:13px;margin:22px 0 8px;color:var(--ink)}
 .cmd b{color:var(--accent);margin-right:6px}
