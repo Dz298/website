@@ -49,4 +49,4 @@ These are the owner's case-by-case decisions. The general principles behind them
 - **Bio:** the short version (lead sentence + one smaller paragraph).
 - **Paper details panel:** no abstract or bibtex toggles; title, authors, venue, blurb and links only.
 - **Tennie side project:** the old `~/projects` section is now a `04/ side projects` group in the Finder.
-- **On phones**, tapping a tile scrolls to its details.
+- **Phones keep the desk feel (2026-12-08):** windows stack in one column but alternate left/right insets (term right, player left, sticky tucked right and tilted 2.2° as on desktop, finder right, photos left), so the page reads as scattered windows, not a list. In the Finder, thumbnail tiles and the side panel give way to one-line text rows (`NAME … venue +`, like the old index); tapping a row opens its clip, title, authors, blurb and links inline (Krug: people scan; Nielsen: progressive disclosure). Clips play only while open and on screen. Diagrams are shown uncropped.

@@ -21,8 +21,8 @@
       <p class="links mono"><a href="file/CV_dingqi_zhang.pdf">cv</a><a href="https://scholar.google.com/citations?user=rzknuKEAAAAJ&hl=en">scholar</a><a href="https://www.linkedin.com/in/dingqi-zhang/">linkedin</a><span class="muted">dingqi [at] berkeley [dot] edu</span></p>
       <p class="cmd"><b>$</b>whoami</p>
       <figure class="head"><div class="swap"><img src="images/me_face.jpg" alt="Dingqi Zhang"><img class="back" src="images/me_cat_web.jpg" alt="Dingqi with her cat 面条"></div><figcaption>hover me 🐱</figcaption></figure>
-      <p class="bio">I bring <em>adaptive and dynamic motor skills to robots through scalable learning</em>: policies that hold up across changes in embodiment, dynamics, and physical interaction.</p>
-      <p class="bio small">PhD at UC Berkeley with <a href="https://scholar.google.com/citations?user=yQxs7qUAAAAJ&hl=en">Prof. Mark W. Mueller</a> (<a href="https://bair.berkeley.edu">BAIR</a>), thesis on cross-embodiment control via learning; worked closely with <a href="https://people.eecs.berkeley.edu/~malik/">Jitendra Malik</a> and <a href="https://antonilo.github.io">Antonio Loquercio</a>. Undergrad at Cornell with <a href="http://ruina.mae.cornell.edu">Andy Ruina</a>; intern at <a href="https://rai-inst.com">RAI Institute</a>, Summer 2025.</p>
+      <p class="bio">I aim to bring <em>adaptive and dynamic motor skills to robots through scalable learning</em>: policies that hold up across changes in embodiment, dynamics, and physical interaction.</p>
+      <p class="bio small">PhD at UC Berkeley with <a href="https://scholar.google.com/citations?user=yQxs7qUAAAAJ&hl=en">Prof. Mark W. Mueller</a> (<a href="https://bair.berkeley.edu">BAIR</a>), thesis on cross-embodiment control via learning; worked closely with <a href="https://people.eecs.berkeley.edu/~malik/">Prof. Jitendra Malik</a> and <a href="https://antonilo.github.io">Prof. Antonio Loquercio</a>. Undergrad at Cornell with <a href="http://ruina.mae.cornell.edu">Prof. Andy Ruina</a>; intern at <a href="https://rai-inst.com">RAI Institute</a>, Summer 2025.</p>
       <details class="pron">
         <summary># how to pronounce my name?</summary>
         <div class="pbody">
@@ -61,6 +61,7 @@
   <aside class="sticky" data-drag aria-label="Hiring">
     <h2>We're hiring!</h2>
     <p>MS/PhD <b>research interns</b> and fresh-PhD <b>full-time research scientists</b> at Multiply Labs.</p>
+    <p>Topics include:</p>
     <ul><li>Humanoid loco-manipulation</li><li>Dexterous manipulation</li><li>Whole-body control &amp; motion tracking</li><li>Adaptive control &amp; sim-to-real</li></ul>
     <p>Email me!</p>
   </aside>
@@ -105,12 +106,29 @@ G.forEach(function(gt,gi){
   P.forEach(function(p,i){ if(p.g!==gi)return;
     var b=document.createElement('button');b.className='tile';
     b.innerHTML='<img class="th" loading="lazy" src="'+p.p+'" alt=""><span class="nm">'+p.t+'</span><span class="vn">'+p.v+'</span>';
-    b.onclick=function(){select(i);if(!window.matchMedia('(min-width:768px)').matches)info.scrollIntoView({behavior:'smooth',block:'start'});};box.appendChild(b);tiles[i]=b;});
+    b.onclick=function(){select(i)};box.appendChild(b);tiles[i]=b;});
+  // phone: the same papers as text rows; tap opens clip + details inline
+  var list=document.createElement('div');list.className='rows';groups.appendChild(list);
+  P.forEach(function(p,i){ if(p.g!==gi)return;
+    var r=document.createElement('div');r.className='row';
+    r.innerHTML='<button class="rh" aria-expanded="false"><span class="nm">'+p.t+'</span><span class="vn">'+p.v+'</span><span class="pm" aria-hidden="true">+</span></button><div class="rb" hidden></div>';
+    var h=r.firstChild,bd=r.lastChild;
+    h.onclick=function(){
+      var open=h.getAttribute('aria-expanded')!=='true';
+      if(open&&!bd.innerHTML)bd.innerHTML=(p.m?'<video src="'+p.m+'" poster="'+p.p+'" loop muted playsinline preload="none"></video>':'<img src="'+p.p+'" alt="">')+detail(p);
+      h.setAttribute('aria-expanded',open);bd.hidden=!open;r.classList.toggle('open',open);
+      var v=bd.querySelector('video');if(v){if(open){var q=v.play();q&&q.catch&&q.catch(function(){});}else v.pause();}
+    };
+    list.appendChild(r);});
 });
+function detail(p){return '<h3>'+p.title+'</h3><p class="au">'+p.au.replace('*Dingqi Zhang*','<b>Dingqi Zhang</b>')+'</p><p class="vn">'+p.v+'</p><p style="margin:0">'+p.bl+'</p><p class="pl">'+p.l.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join('')+'</p>';}
+// pause open clips that scroll out of view
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting&&v.closest('.row.open')){var q=v.play();q&&q.catch&&q.catch(function(){});}else v.pause();});});
+  new MutationObserver(function(){document.querySelectorAll('.rows video:not([data-io])').forEach(function(v){v.dataset.io=1;io.observe(v);});}).observe(groups,{childList:true,subtree:true});}
 function select(i){
   tiles.forEach(function(t){t&&t.classList.remove('sel')});tiles[i].classList.add('sel');
   var p=P[i];
-  info.innerHTML='<h3>'+p.title+'</h3><p class="au">'+p.au.replace('*Dingqi Zhang*','<b>Dingqi Zhang</b>')+'</p><p class="vn">'+p.v+'</p><p style="margin:0">'+p.bl+'</p><p class="pl">'+p.l.map(function(x){return '<a href="'+x[1]+'">'+x[0]+'</a>'}).join('')+'</p>';
+  info.innerHTML=detail(p);
   if(i<4)play(i);
 }
 
