@@ -46,6 +46,8 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .links{margin:12px 0 4px}
 .links a::before{content:"[";color:var(--muted)}.links a::after{content:"]";color:var(--muted)}
 .links a{margin-right:8px}
+.links a.mail::before,.links a.mail::after{content:none}
+.sticky a.mail{word-break:break-all}
 .cmd{font-family:var(--mono);font-size:13px;margin:22px 0 8px;color:var(--ink)}
 .cmd b{color:var(--accent);margin-right:6px}
 .w-term p.bio{margin:0 0 12px;max-width:62ch}
@@ -68,6 +70,7 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .pron .zht{border-collapse:collapse;font-size:15px}
 .pron .zht td{padding:2px 14px 2px 0;vertical-align:baseline}
 .pron .zht .ch{font-size:22px;line-height:1.2}
+.pron .note{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .pron .zht .py{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
 
 /* ---- player ---- */
