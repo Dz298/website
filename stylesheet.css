@@ -71,6 +71,16 @@ a:hover{text-decoration:underline;text-underline-offset:3px}
 .pron .zht .ch{font-size:22px;line-height:1.2}
 .pron .note{margin:6px 0 0;font-size:13px;color:var(--muted)}
 .pron .zht .py{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
+.tt{margin-top:8px}
+.tt .hint{margin:0 0 6px}
+.tt .ttl{margin:0;padding:0 0 0 1.4em;font-size:15px}
+.tt .ttl li{margin:0 0 6px}
+.tt .ttl summary{font-family:inherit;font-size:15px;color:inherit}
+.tt .ttl summary::before{content:none}
+.tt .ttl summary:hover{color:var(--link)}
+.tt .ttl details[open] summary{color:var(--muted)}
+.tt .v{margin:2px 0 0;font-size:13px;color:var(--muted)}
+.tt .v b{color:var(--ink,inherit)}
 
 /* ---- player ---- */
 .w-play .screen{background:#111;line-height:0}
